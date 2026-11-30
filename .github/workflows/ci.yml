@@ -40,8 +40,10 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Tests (64 bits)
         run: cargo test
-      - name: Tests (32 bits, comme la DLL de MY-CT1)
-        run: cargo test --target i686-pc-windows-msvc
+      # Seuls les ponts et ce qu'ils échangent tournent en 32 bits (DLL de
+      # FD-S2w et de MY-CT1) ; l'application et les calculs restent en 64 bits.
+      - name: Tests (32 bits, ponts et DLL du fabricant)
+        run: cargo test --target i686-pc-windows-msvc -p pont-fd9 -p fd9-sys -p pont-myiro1 -p fdx-sys -p pont-protocole
       - name: Tests de la préparation de l'installateur
         run: python outils/test_preparer_installateur.py
       - name: Tests du vérificateur de documentation

@@ -196,7 +196,7 @@ Options à montrer dans l'interface (mots simples, la commande exacte dans le jo
 - Activer la compensation du point noir dans les conversions lcms2/moxcms en relatif.
 - Prévoir la conversion v2 vers v4 seulement si un besoin réel apparaît (voir les questions ouvertes de [Options d'ArgyllCMS](icc-argyll-options.md)).
 - Proposer en RVB deux préréglages simples, comme le logiciel du fabricant (section 10) : « Standard » (table perceptuelle, `-S` sRGB ou Adobe RGB) et « Vif » (table saturation renforcée `-T ms`, reprise pour le rendu perceptuel). Le gris et le noir doivent rester identiques entre les deux.
-- **Contrôler les mesures avant de calculer un profil** ([ticket 1](https://github.com/entropik/myiro-libre/issues/1)), ce que le logiciel du fabricant ne fait pas (section 10). Le dégradé gris doit aller du foncé au clair, le blanc papier et le noir doivent être aux bonnes plages, et chaque plage doit rester cohérente avec ses voisines. En cas de doute, refuser le calcul et dire pourquoi.
+- **Contrôler les mesures avant de calculer un profil** ([ticket 1](https://github.com/kerooblik/myiro-libre/issues/1)), ce que le logiciel du fabricant ne fait pas (section 10). Le dégradé gris doit aller du foncé au clair, le blanc papier et le noir doivent être aux bonnes plages, et chaque plage doit rester cohérente avec ses voisines. En cas de doute, refuser le calcul et dire pourquoi.
 - Banc d'essai : à partir des mesures spectrales incluses dans un profil du fabricant, refaire un profil avec ArgyllCMS et comparer les deux (gris, gamut, ΔE00).
 
 ## Points restés à vérifier
