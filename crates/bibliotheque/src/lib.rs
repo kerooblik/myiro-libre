@@ -774,7 +774,10 @@ impl Bibliotheque {
             Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(erreur_fichier(e)),
             _ => {}
         }
-        if let Err(e) = self.base.backup(MAIN_DB, &partiel, None) {
+        if let Err(e) = self
+            .base
+            .backup(MAIN_DB, &partiel, None::<fn(rusqlite::backup::Progress)>)
+        {
             let _ = std::fs::remove_file(&partiel);
             return Err(e.into());
         }
