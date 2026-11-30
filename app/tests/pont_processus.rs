@@ -13,20 +13,23 @@ use app::pont::{
 use pont_protocole::{Palier, Reponse, Requete};
 
 /// L'exemple est compilé par `cargo test` (toutes cibles) ou par
-/// `cargo build -p app --example pont_factice`.
+/// `cargo build -p app --example pont_factice`. On remonte les dossiers de
+/// l'exécutable du test jusqu'à un `examples/` qui le contient : Cargo 1.100
+/// range les tests sous `build/<paquet>/<empreinte>/deps/`, et non plus sous
+/// `deps/` à côté de `examples/`.
 fn pont_factice() -> PathBuf {
-    let deps = std::env::current_exe().unwrap();
-    let profil = deps.parent().unwrap().parent().unwrap();
-    let chemin = profil
-        .join("examples")
-        .join(format!("pont_factice{}", std::env::consts::EXE_SUFFIX));
-    assert!(
-        chemin.exists(),
-        "{} absent : lancer `cargo test -p app` sans filtre de cible, \
-         ou `cargo build -p app --example pont_factice`",
-        chemin.display()
-    );
-    chemin
+    let nom = format!("pont_factice{}", std::env::consts::EXE_SUFFIX);
+    let exe = std::env::current_exe().unwrap();
+    exe.ancestors()
+        .map(|dossier| dossier.join("examples").join(&nom))
+        .find(|chemin| chemin.exists())
+        .unwrap_or_else(|| {
+            panic!(
+                "examples/{nom} introuvable au-dessus de {} : lancer `cargo test -p app` \
+                 sans filtre de cible, ou `cargo build -p app --example pont_factice`",
+                exe.display()
+            )
+        })
 }
 
 fn lancer(scenario: &str) -> PontProcessus {
