@@ -69,6 +69,7 @@ dependencies = [
  "pont-protocole",
  "profilage",
  "rapport",
+ "seance-mesure",
  "serde",
  "serde_json",
  "tauri",
@@ -4089,6 +4090,17 @@ name = "scopeguard"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
+
+[[package]]
+name = "seance-mesure"
+version = "0.1.0"
+dependencies = [
+ "cgats",
+ "colorimetrie",
+ "pont-protocole",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "selectors"
