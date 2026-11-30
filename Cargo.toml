@@ -5,4 +5,4 @@ members = ["crates/colorimetrie", "crates/fdx-sys", "crates/fd9-sys", "crates/po
 [workspace.package]
 edition = "2021"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/entropik/myiro-libre"
+repository = "https://github.com/kerooblik/myiro-libre"

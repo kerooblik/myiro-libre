@@ -6,7 +6,7 @@ Le poste de travail couleur doit couvrir la préparation de mires, leur mesure,
 le profilage ICC et sa vérification, puis le contrôle des tirages dans le temps.
 Ce cadrage résulte du grill validé par le mainteneur le 7 octobre 2026.
 
-Source de suivi : [spécification GitHub #30](https://github.com/entropik/myiro-libre/issues/30)
+Source de suivi : [spécification GitHub #30](https://github.com/kerooblik/myiro-libre/issues/30)
 et tickets #31 à #42, mis à jour et relus le 9 octobre 2026. Cette version
 remplace la priorité historique « MYIRO-1 d'abord » et le périmètre initial qui
 faisait attendre le profilage après la linéarisation et le contrôle complet.
