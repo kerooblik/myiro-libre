@@ -133,14 +133,13 @@ fn la_coupe_suit_la_section_du_gamut_sans_dents() {
     assert!((c - 58.9).abs() <= 0.05, "C* à L* 50, teinte 1° : {c}");
     // Tant que le plan coupe le gamut (du noir L* 25 au blanc L* 100), aucune
     // teinte n'est vide.
-    for l in 25..=98 {
-        let vide = analyse.coupes[l].iter().position(|&c| c == 0.0);
+    for (l, coupe) in analyse.coupes.iter().enumerate().take(99).skip(25) {
+        let vide = coupe.iter().position(|&c| c == 0.0);
         assert_eq!(vide, None, "teinte vide à L* {l}");
     }
     // Une coupe à clarté constante est un contour lisse : aucune case ne
     // rentre vers le centre entre ses deux voisines.
-    for l in 30..=90 {
-        let ligne = &analyse.coupes[l];
+    for (l, ligne) in analyse.coupes.iter().enumerate().take(91).skip(30) {
         for h in 0..180 {
             let voisines = ligne[(h + 179) % 180].min(ligne[(h + 1) % 180]);
             assert!(
