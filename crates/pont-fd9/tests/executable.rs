@@ -105,19 +105,22 @@ fn l_option_de_reconnaissance_est_retiree() {
 }
 
 /// L'exemple est compilé par `cargo test -p pont-fd9` (toutes cibles) ou par
-/// `cargo build -p pont-fd9 --example pont_fd9_simule`.
+/// `cargo build -p pont-fd9 --example pont_fd9_simule`. On remonte les
+/// dossiers de l'exécutable du test jusqu'à un `examples/` qui le contient :
+/// Cargo 1.100 range les tests sous `build/<paquet>/<empreinte>/deps/`, et non
+/// plus sous `deps/` à côté de `examples/`.
 fn pont_simule() -> std::path::PathBuf {
-    let deps = std::env::current_exe().unwrap();
-    let profil = deps.parent().unwrap().parent().unwrap();
-    let chemin = profil
-        .join("examples")
-        .join(format!("pont_fd9_simule{}", std::env::consts::EXE_SUFFIX));
-    assert!(
-        chemin.exists(),
-        "{} absent : lancer `cargo test -p pont-fd9` sans filtre de cible",
-        chemin.display()
-    );
-    chemin
+    let nom = format!("pont_fd9_simule{}", std::env::consts::EXE_SUFFIX);
+    let exe = std::env::current_exe().unwrap();
+    exe.ancestors()
+        .map(|dossier| dossier.join("examples").join(&nom))
+        .find(|chemin| chemin.exists())
+        .unwrap_or_else(|| {
+            panic!(
+                "examples/{nom} introuvable au-dessus de {} : lancer `cargo test -p pont-fd9` sans filtre de cible",
+                exe.display()
+            )
+        })
 }
 
 const MIRE: &str = r#"{"nom":"RGB-2520 - 1P MY9","largeur":27940,"hauteur":41660,"zones":[{"gauche":1349,"haut":2300,"largeur_plage":601,"hauteur_plage":601,"pas_x":601,"pas_y":601,"rangees":60,"colonnes":42}]}"#;
